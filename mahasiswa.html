@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Daftar Mahasiswa</h2>
+
+<table border="1">
+
+<tr>
+    <th>Nama</th>
+    <th>Status</th>
+</tr>
+
+{% for m in mahasiswa %}
+
+<tr>
+
+<td>{{ m.nama }}</td>
+
+<td>
+
+{% if m.status == "Aktif" %}
+
+Mahasiswa Aktif
+
+{% elif m.status == "Cuti" %}
+
+Mahasiswa Cuti
+
+{% else %}
+
+Mahasiswa Lulus
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
